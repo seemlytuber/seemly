@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CuePatch · Subtitle timing editor</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="captions.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#fb5933"/>
+        <path d="M8 14h9m4 0h11M8 25h16m4 0h4" stroke="white" stroke-width="5"/>
+        <path d="M19 7v14" stroke="#282724" stroke-width="2"/>
+      </svg>CuePatch
+    </div>
+    <span class="privacy"><i></i> Runs offline</span>
+  </header>
+  <main>
+    <div class="intro">
+      <div><h1>Subtitle timing editor</h1>
+      <p>Shift captions, fix overlaps and convert between SRT and WebVTT.</p></div>
+      <button id="open" class="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Open file</button>
+      <input type="file" id="file" accept=".srt,.vtt,text/vtt" hidden>
+    </div>
+    <section class="controls" aria-label="Timing settings">
+      <div>
+        <label for="offset">Time shift <small>in milliseconds</small></label>
+        <div class="shift">
+          <button data-step="-100" aria-label="Move 100 milliseconds earlier">−100</button>
+          <input id="offset" type="number" value="0" step="1" required>
+          <button data-step="100" aria-label="Move 100 milliseconds later">+100</button>
+        </div>
+      </div>
+      <div>
+        <label for="repair">Fix overlaps</label>
+        <label class="switch"><input type="checkbox" id="repair"><span>Trim earlier captions</span></label>
+      </div>
+      <div>
+        <label for="format">Export format</label>
+        <select id="format"><option value="srt">SRT (.srt)</option><option value="vtt">WebVTT (.vtt)</option></select>
+      </div>
+      <button id="reset" class="subtle">Reset settings</button>
+    </section>
+    <p id="feedback" role="alert"></p>
+    <div class="panels">
+      <section>
+        <div class="bar"><label for="source">Source</label><button id="sample" class="subtle">Load example</button></div>
+        <textarea id="source" wrap="off" spellcheck="false" autocomplete="off" placeholder="Paste subtitles or drop a file here…"></textarea>
+        <div class="bottom"><span id="filename">Paste or drop a file</span><button id="clear" class="subtle">Clear</button></div>
+      </section>
+      <section>
+        <div class="bar"><label for="output">Preview</label><button class="subtle" id="copy">Copy text</button></div>
+        <textarea id="output" readonly wrap="off" spellcheck="false" placeholder="Updated captions appear here…"></textarea>
+        <div class="bottom"><span id="stats" role="status"></span>
+        <button id="save" class="accent" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg><span id="saveLabel">Save SRT</span></button></div>
+      </section>
+    </div>
+    <footer>Negative values move captions earlier. Positive values move them later. <span>Files stay on this device.</span></footer>
+  </main>
+</body>
+</html>
